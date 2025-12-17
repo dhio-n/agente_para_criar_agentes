@@ -1,0 +1,178 @@
+analisar_sistema:
+  description: >
+    Analise detalhadamente o sistema de crew descrito em {crew_description}.
+    Identifique o objetivo principal do sistema e os resultados esperados.
+    Defina o tipo de processo mais adequado (sequential, hierarchical ou parallel).
+    Determine quantos agents serão necessários, suas responsabilidades e
+    identifique todas as tasks que precisarão ser executadas.
+    Documenta dependências, ordem de execução e variáveis dinâmicas utilizadas.
+  expected_output: >
+    Documento estruturado em texto contendo, por exemplo:
+    
+    objetivo_principal: >
+      Descrever claramente o objetivo central do sistema de crew.
+
+    tipo_processo: sequential
+
+    agents_identificados:
+      - nome: analista_sistemas
+        responsabilidade: Analisar e modelar o sistema
+      - nome: especialista_agents
+        responsabilidade: Especificar agents
+      - nome: especialista_tasks
+        responsabilidade: Definir tasks
+
+    tasks_identificadas:
+      - analisar_sistema
+      - especificar_agents
+      - definir_tasks
+
+    dependencias:
+      especificar_agents: [analisar_sistema]
+      definir_tasks: [analisar_sistema, especificar_agents]
+
+    variaveis_dinamicas:
+      - crew_description
+  agent: analista_sistemas
+
+
+especificar_agents:
+  description: >
+    Com base na análise do sistema descrito em {crew_description}, crie
+    especificações completas para cada agent identificado.
+    Defina role, goal e backstory seguindo as melhores práticas do CrewAI.
+    Garanta que cada agent tenha um propósito único e claro no sistema.
+  expected_output: >
+    Exemplo de saída esperada no formato final do agents.yaml:
+
+    analista_sistemas:
+      role: >
+        Analista de Sistemas especializado em arquitetura de crews CrewAI
+      goal: >
+        Analisar e modelar completamente o sistema descrito em {crew_description},
+        identificando agents, responsabilidades e fluxo de trabalho ideal.
+      backstory: >
+        Você é um analista de sistemas experiente com profundo conhecimento
+        em sistemas multi-agent e arquitetura CrewAI.
+
+    especialista_agents:
+      role: >
+        Especialista em design e especificação de agents
+      goal: >
+        Criar agents bem definidos para o sistema {crew_description},
+        garantindo clareza de propósito e cooperação eficiente.
+      backstory: >
+        Você possui ampla experiência em design de agentes autônomos e
+        criação de personas funcionais para sistemas de IA.
+  agent: especialista_agents
+
+
+definir_tasks:
+  description: >
+    A partir da análise do sistema {crew_description} e das especificações
+    dos agents, defina todas as tasks necessárias.
+    Para cada task, descreva claramente o que deve ser feito, qual o
+    resultado esperado e qual agent é responsável.
+    Estabeleça ordem de execução e dependências entre tasks.
+  expected_output: >
+    Exemplo de saída esperada no formato final do tasks.yaml:
+
+    analisar_sistema:
+      description: >
+        Analisa o sistema descrito em {crew_description} e define sua estrutura.
+      expected_output: >
+        Documento de análise estruturado do sistema.
+      agent: analista_sistemas
+
+    especificar_agents:
+      description: >
+        Cria especificações completas para os agents do sistema.
+      expected_output: >
+        Definições completas de agents no formato CrewAI.
+      agent: especialista_agents
+
+    definir_tasks:
+      description: >
+        Define todas as tasks e dependências do sistema.
+      expected_output: >
+        Tasks estruturadas com ordem e dependências claras.
+      agent: especialista_tasks
+  agent: especialista_tasks
+
+
+criar_agents_yaml:
+  description: >
+    Gere o arquivo agents.yaml final para o sistema {crew_description},
+    seguindo rigorosamente a sintaxe YAML do CrewAI.
+    Utilize indentação de 2 espaços e operador '>' para textos multilinha.
+  expected_output: >
+    Exemplo de saída esperada do arquivo agents.yaml:
+
+    analista_sistemas:
+      role: >
+        Analista de Sistemas especializado em arquitetura de crews CrewAI
+      goal: >
+        Analisar completamente o sistema descrito em {crew_description}.
+      backstory: >
+        Você é um analista experiente em sistemas multi-agent.
+
+    especialista_agents:
+      role: >
+        Especialista em Agents
+      goal: >
+        Criar agents otimizados para o sistema {crew_description}.
+      backstory: >
+        Você domina a criação de roles, goals e backstories eficazes.
+  agent: desenvolvedor_configuracao
+
+
+criar_tasks_yaml:
+  description: >
+    Gere o arquivo tasks.yaml final para o sistema {crew_description},
+    seguindo rigorosamente a sintaxe YAML do CrewAI.
+    Garanta que cada task referencie corretamente um agent existente.
+  expected_output: >
+    Exemplo de saída esperada do arquivo tasks.yaml:
+
+    analisar_sistema:
+      description: >
+        Analisa o sistema descrito em {crew_description}.
+      expected_output: >
+        Documento de análise do sistema.
+      agent: analista_sistemas
+
+    criar_agents_yaml:
+      description: >
+        Gera o arquivo agents.yaml validado.
+      expected_output: >
+        Arquivo agents.yaml sem erros de sintaxe.
+      agent: desenvolvedor_configuracao
+  agent: desenvolvedor_configuracao
+
+
+implementar_crew_py:
+  description: >
+    Implemente o arquivo crew.py para o sistema {crew_description},
+    integrando agents e tasks definidos nos arquivos YAML.
+    Utilize a API atual do CrewAI e boas práticas de engenharia de software.
+  expected_output: >
+    Exemplo de estrutura esperada no arquivo crew.py:
+
+    class SistemaCrew(CrewBase):
+        @agent
+        def analista_sistemas(self):
+            return Agent(config=self.agents_config["analista_sistemas"])
+
+        @task
+        def analisar_sistema(self):
+            return Task(config=self.tasks_config["analisar_sistema"])
+
+        @crew
+        def crew(self):
+            return Crew(
+                agents=self.agents,
+                tasks=self.tasks,
+                process=Process.sequential,
+                verbose=True
+            )
+  agent: engenheiro_crewai

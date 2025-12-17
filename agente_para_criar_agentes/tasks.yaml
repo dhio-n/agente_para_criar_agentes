@@ -1,0 +1,57 @@
+```yaml
+receber_curriculo:
+  description: >
+    Receber o currículo enviado em formato PDF. O sistema deve validar o arquivo recebido para garantir que é um PDF e registrá-lo para processamento futuro.
+  expected_output: >
+    Confirmação de recebimento do currículo e registro do arquivo para as etapas subsequentes.
+  agent: recebedor_curriculo
+
+converter_pdf_para_texto:
+  description: >
+    Converter o currículo em PDF para um formato de texto legível que pode ser analisado posteriormente. O texto extraído deve ser limpo e formatado, pronto para análise.
+  expected_output: >
+    Texto processado do currículo pronto para análise.
+  agent: recebedor_curriculo
+
+analisar_curriculo:
+  description: >
+    Analisar o currículo extraído do PDF em busca de informações relevantes, como experiência profissional, formação acadêmica e habilidades. O resultado deve incluir observações sobre a adequação às necessidades da vaga.
+  expected_output: >
+    Resultados detalhados da análise do currículo, incluindo pontos fortes e fracos em relação à vaga.
+  agent: analisador_curriculo
+
+calcular_match:
+  description: >
+    Comparar as informações do currículo com os requisitos da vaga, avaliando a compatibilidade. Essa análise deve resultar em uma pontuação de match.
+  expected_output: >
+    Percentual de match entre as informações do currículo e os requisitos da vaga.
+  agent: analisador_curriculo
+
+gerar_perguntas_entrevista:
+  description: >
+    Baseando-se na análise do currículo, gerar perguntas personalizadas que podem ser feitas durante a entrevista para esclarecer pontos críticos ou explorar mais a experiência do candidato.
+  expected_output: >
+    Conjunto de perguntas de entrevista relevantes extraídas da análise do currículo.
+  agent: analisador_curriculo
+
+calcular_percentual_aderencia:
+  description: >
+    Usar os resultados do cálculo de match e as perguntas geradas para determinar uma porcentagem final de aderência do currículo à vaga.
+  expected_output: >
+    Percentual final de aderência do currículo em relação aos requisitos da vaga.
+  agent: analisador_curriculo
+
+gerar_relatorio:
+  description: >
+    Compilar as informações da análise do currículo, as perguntas geradas e a porcentagem de aderência em um relatório estruturado e claro que pode ser enviado ao usuário.
+  expected_output: >
+    Relatório final que inclui análise do currículo, perguntas de entrevista e porcentagem de aderência.
+  agent: gerador_relatorio
+
+apresentar_resultado:
+  description: >
+    Apresentar o relatório gerado para o usuário através da interface do sistema, garantindo que a apresentação seja intuitiva e informativa.
+  expected_output: >
+    Resultado da análise do currículo apresentado ao usuário, incluindo visualização clara de todos os dados relevantes.
+  agent: interface_usuario
+```

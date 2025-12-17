@@ -1,0 +1,34 @@
+pesquisar:
+  description: >
+    O pesquisador_agent deve buscar informações relevantes na internet sobre o assunto solicitado pelo usuário: {crew_description}, utilizando palavras-chave fornecidas. As informações coletadas deverão ser organizadas e apresentadas para o próximo agente.
+  expected_output: >
+    Informações coletadas e organizadas em formato estruturado, pronto para uso pelo agente planejador.
+  agent: pesquisador_agent
+
+planejar_roteiro:
+  description: >
+    O planejador_agent deve elaborar um roteiro para o artigo com base nas informações coletadas pelo pesquisador_agent. O roteiro deve incluir a estrutura do artigo, tópicos principais e uma sequência lógica que esteja de acordo com o tema proposto pelo usuario: {crew_description}.
+  expected_output: >
+    Roteiro do artigo estruturado e definido, contendo tópicos e subseções, pronto para ser usado pelo escritor_agent.
+  agent: planejador_agent
+
+escrever_artigo:
+  description: >
+    O escritor_agent deve escrever o artigo completo utilizando o roteiro definido pelo planejador_agent. O artigo deve ser coerente, informativo e respeitar o tema definido pelo usuário: {crew_description}.
+  expected_output: >
+    Artigo escrito em formato adequado, revisado pelo fluxo de construção segundo o roteiro, pronto para revisão pelo revisor_agent.
+  agent: escritor_agent
+
+revisar_artigo:
+  description: >
+    O revisor_agent deve revisar o artigo escrito, corrigindo erros de gramática, estilo e adequação do conteúdo ao tema solicitado pelo usuário: {crew_description}. A revisão deve assegurar que o artigo esteja pronto para publicação.
+  expected_output: >
+    Artigo revisado e finalizado, pronto para entrega ao usuário.
+  agent: revisor_agent
+
+salvar_conteudo:
+  description: >
+    Salva o conteúdo utilizando a tool FileWriterTool, criando um nome de arquivo que faça sentido com relação ao artigo.
+  expected_output: > 
+    Artigo revisado e pronto para ser publicado.
+  agent: revisor_agent

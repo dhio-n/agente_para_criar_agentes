@@ -1,0 +1,24 @@
+[project]
+name = "agente_para_criar_agentes"
+version = "0.1.0"
+description = "agente_para_criar_agentes using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]==1.7.1"
+]
+
+[project.scripts]
+agente_para_criar_agentes = "agente_para_criar_agentes.main:run"
+run_crew = "agente_para_criar_agentes.main:run"
+train = "agente_para_criar_agentes.main:train"
+replay = "agente_para_criar_agentes.main:replay"
+test = "agente_para_criar_agentes.main:test"
+run_with_trigger = "agente_para_criar_agentes.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
